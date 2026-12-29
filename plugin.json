@@ -1,0 +1,84 @@
+{
+  "id": "doh-checker",
+  "name": "DoH-чекер для ИИ-агентов",
+  "version": "1.1.1",
+  "description": "Нужен для ИИ-агентов: проверяет, какой DoH/DNS-сервер реально работает и отвечает быстрее всего, по доменам ИИ (Gemini, OpenAI, Anthropic, cheaptoken.ru). Измеряет задержку, проверяет корректность DNS-ответа по RFC 8484, выбирает самый быстрый рабочий сервер и сохраняет его в плагине. Системный DNS Android не изменяется: песочница YaJarvis не даёт плагину выполнять shell-команды.",
+  "author": "zadik47-code",
+  "homepage": "https://github.com/zadik47-code/yajarvis-doh-checker",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "min_core": "0.11.2",
+  "category": "system",
+  "icon": "shield",
+  "provides": ["commands", "tools"],
+  "permissions": ["commands", "tools", "network", "plugins", "storage"],
+  "network_allow": [
+    "dns.dns-ai.ru",
+    "dns.comss.one",
+    "dns.geodema.love",
+    "xbox-dns.ru",
+    "dns.adguard-dns.com",
+    "dns.geohide.ru",
+    "dns.wlrus.cfd",
+    "free.shecan.ir",
+    "d.webshiftvpn.ru",
+    "dns.semqka.xyz",
+    "dns.magicdns.ru",
+    "supercell.xbox-dns.ru"
+  ],
+  "settings": [
+    {
+      "key": "active_dns",
+      "label": "Активный DoH-сервер",
+      "type": "select",
+      "options": [
+        "dns.dns-ai.ru",
+        "dns.comss.one",
+        "dns.geodema.love",
+        "xbox-dns.ru",
+        "dns.adguard-dns.com",
+        "dns.geohide.ru",
+        "dns.wlrus.cfd",
+        "free.shecan.ir",
+        "d.webshiftvpn.ru",
+        "dns.semqka.xyz",
+        "dns.magicdns.ru",
+        "supercell.xbox-dns.ru"
+      ],
+      "default": "dns.dns-ai.ru",
+      "hint": "Сервер из списка, который плагин считает активным. Выбор хранится в плагине и в отчётах; системный DNS Android при этом не меняется."
+    },
+    {
+      "key": "check_mode",
+      "label": "Что проверять (пресет)",
+      "type": "select",
+      "options": ["ai", "single"],
+      "default": "ai",
+      "hint": "ai — все домены ИИ (Gemini, OpenAI, Anthropic, cheaptoken.ru); single — только один домен из поля ниже."
+    },
+    {
+      "key": "check_domain",
+      "label": "Свой домен для проверки (режим single)",
+      "type": "text",
+      "default": "generativelanguage.googleapis.com",
+      "hint": "Какой домен резолвить, если выбран режим single. Например: api.openai.com."
+    },
+    {
+      "key": "timeout_ms",
+      "label": "Таймаут проверки, мс",
+      "type": "number",
+      "default": 4000,
+      "min": 1000,
+      "max": 10000,
+      "hint": "Сколько ждать ответа от каждого DoH-сервера (1000–10000 мс). Ядро всё равно ограничивает один запрос диапазоном 1000–25000 мс."
+    },
+    {
+      "key": "send_tg_report",
+      "label": "Отправлять отчёт чекера в Telegram",
+      "type": "bool",
+      "default": true,
+      "hint": "Если включено, подробная таблица результатов уйдёт через плагин «Telegram-диспетчер YaJarvis» (tg-sender, инструмент send). Без tg-sender проверки работают локально."
+    }
+  ]
+}
