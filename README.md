@@ -3,6 +3,16 @@
 Плагин для [YaJarvis](https://github.com/newfpv/YaJarvis) — автор проекта **[newfpv (NewFPV)](https://github.com/newfpv)**.  
 Автор плагина: **[zadik47-code](https://github.com/zadik47-code)**.
 
+- Версия: `1.1.2`
+- Релиз: https://github.com/zadik47-code/yajarvis-doh-checker/releases/tag/v1.1.2
+- Топики репозитория: `yajarvis-plugin` (обязательный) и `yajarvis-system` (категория «Системные»)
+- Пакет: `jarvis-plugin.zip` — 10712 байт, SHA-256 `04f041309e5bdc11b5332c5c98098f119890707c7fc202eab5f08e16cea63ad3`; в релизе также лежит `SHA256SUMS`
+
+## Что нового в 1.1.2
+
+- Оформление под требования каталога community-плагинов YaJarvis: топик `yajarvis-plugin`, категория `yajarvis-system`, архив `jarvis-plugin.zip` и `SHA256SUMS` в последнем релизе.
+- Код и возможности плагина не менялись по сравнению с 1.1.1.
+
 **Зачем нужен ИИ-агентам.** Когда у ИИ-агента не открываются сайты или API (Gemini, OpenAI, Anthropic и др.), частая причина — нерабочий или медленный DNS. Этот плагин проверяет, какой DoH/DNS-сервер на самом деле работает и отвечает быстрее всего, — и подсказывает его агенту и вам.
 
 Плагин проверяет DoH-серверы (DNS-over-HTTPS) по доменам ИИ-агентов: Gemini, OpenAI, Anthropic и `cheaptoken.ru`. Для каждого сервера измеряется задержка и проверяется корректность DNS-ответа по RFC 8484 (wire-format, `GET https://<host>/dns-query?dns=<base64url>` с `Accept: application/dns-message`). Затем выбирается самый быстрый рабочий сервер.

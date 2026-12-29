@@ -1,7 +1,7 @@
 {
   "id": "doh-checker",
   "name": "DoH-чекер для ИИ-агентов",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Нужен для ИИ-агентов: проверяет, какой DoH/DNS-сервер реально работает и отвечает быстрее всего, по доменам ИИ (Gemini, OpenAI, Anthropic, cheaptoken.ru). Измеряет задержку, проверяет корректность DNS-ответа по RFC 8484, выбирает самый быстрый рабочий сервер и сохраняет его в плагине. Системный DNS Android не изменяется: песочница YaJarvis не даёт плагину выполнять shell-команды.",
   "author": "zadik47-code",
   "homepage": "https://github.com/zadik47-code/yajarvis-doh-checker",
